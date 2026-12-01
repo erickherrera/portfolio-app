@@ -180,7 +180,7 @@ export default function NavBar(): JSX.Element {
         </div>
         
         {/* Resume Download Button */}
-        <a href="/resume.pdf"
+        <a href="/erickherreracabrera.pdf"
           download="erickherreracabrera.pdf"
           onClick={handleResumeDownload}
           className="flex items-center gap-1.5 px-3 xl:px-4 h-full transition-all duration-200 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-inset clip-corner-sm"
@@ -280,7 +280,7 @@ export default function NavBar(): JSX.Element {
             {/* Resume Download in Mobile Menu */}
             <div className="border-t my-2 pt-2" style={{ borderColor: colors.border }}>
               <a
-                href="/resume.pdf"
+                href="/erickherreracabrera.pdf"
                 download="erickherreracabrera.pdf"
                 onClick={handleResumeDownload}
                 className="flex items-center gap-2 py-3 px-4 my-1 rounded transition-all duration-200"
