@@ -68,7 +68,10 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <NavBar />
-          <main className="flex-grow pb-16 relative z-10">
+          {/* No z-index here on purpose: cards use z-index 31 so they can
+              stack above the fixed CyberBackdrop (z-index 30) without being
+              trapped in a lower stacking context. */}
+          <main className="flex-grow pb-16 relative">
             {children}
           </main>
           <ThemedFooter />

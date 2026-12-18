@@ -164,7 +164,7 @@ const TimelineSection: React.FC<TimelineSectionProps> = ({ className = "" }) => 
                 {/* Content Card */}
                 <div className={`w-5/12 ${isLeft ? 'pr-12' : 'pl-12'}`}>
                   <div
-                    className={`relative p-8 rounded-xl border-2 transition-all duration-1000 transform motion-reduce:transition-none motion-reduce:transform-none ${
+                    className={`relative z-[31] p-8 rounded-xl border-2 transition-all duration-1000 transform motion-reduce:transition-none motion-reduce:transform-none ${
                       isVisible 
                         ? 'opacity-100 translate-y-0 scale-100 rotate-0' 
                         : `opacity-0 ${isLeft ? 'translate-x-16 -rotate-3' : '-translate-x-16 rotate-3'} translate-y-12 scale-90`
@@ -172,7 +172,9 @@ const TimelineSection: React.FC<TimelineSectionProps> = ({ className = "" }) => 
                     style={{
                       backgroundColor: colors.card,
                       borderColor: getTypeColor(item.type),
-                      boxShadow: isVisible ? `0 20px 40px ${getTypeColor(item.type)}25, 0 0 0 1px ${getTypeColor(item.type)}10` : 'none',
+                      boxShadow: isVisible
+                        ? `var(--card-shadow), 0 18px 36px -14px ${getTypeColor(item.type)}55`
+                        : 'none',
                       transitionDelay: `${index * 300}ms`
                     }}
                   >
@@ -184,7 +186,9 @@ const TimelineSection: React.FC<TimelineSectionProps> = ({ className = "" }) => 
                       style={{
                         backgroundColor: colors.card,
                         borderColor: getTypeColor(item.type),
-                        boxShadow: isVisible ? `0 8px 20px ${getTypeColor(item.type)}30` : 'none',
+                        boxShadow: isVisible
+                          ? `var(--card-shadow-soft), 0 8px 20px ${getTypeColor(item.type)}40`
+                          : 'none',
                         transitionDelay: `${index * 300 + 200}ms`
                       }}
                     >
@@ -324,14 +328,17 @@ const TimelineSection: React.FC<TimelineSectionProps> = ({ className = "" }) => 
                 >
                   {/* Card with dramatic entrance */}
                   <div
-                    className={`relative p-6 rounded-2xl border-2 backdrop-blur-sm transition-all duration-1200 transform motion-reduce:transition-none motion-reduce:transform-none ${
+                    className={`relative z-[31] p-6 rounded-2xl border-2 transition-all duration-1200 transform motion-reduce:transition-none motion-reduce:transform-none ${
                       isVisible 
                         ? 'opacity-100 translate-y-0 scale-100 rotate-0' 
                         : 'opacity-0 translate-y-16 scale-95 rotate-2'
                     }`}
                     style={{
-                      backgroundColor: `${colors.card}f0`,
+                      backgroundColor: colors.card,
                       borderColor: getTypeColor(item.type),
+                      boxShadow: isVisible
+                        ? `var(--card-shadow), 0 18px 36px -16px ${getTypeColor(item.type)}60`
+                        : 'none',
                       transitionDelay: `${index * 400}ms`,
                       marginLeft: `${index * 4}px`,
                       marginRight: `${(timelineData.length - index - 1) * 4}px`
@@ -345,7 +352,9 @@ const TimelineSection: React.FC<TimelineSectionProps> = ({ className = "" }) => 
                       style={{
                         backgroundColor: colors.card,
                         borderColor: getTypeColor(item.type),
-                        boxShadow: isVisible ? `0 10px 25px ${getTypeColor(item.type)}30` : 'none',
+                        boxShadow: isVisible
+                          ? `var(--card-shadow-soft), 0 10px 25px ${getTypeColor(item.type)}45`
+                          : 'none',
                         transitionDelay: `${index * 400 + 300}ms`
                       }}
                     >

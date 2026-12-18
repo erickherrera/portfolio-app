@@ -143,14 +143,15 @@ const ContactMe: React.FC<ContactMeProps> = ({
       </div>
 
       {/* Contact Form */}
-      <div 
-        className="rounded-2xl p-8 md:p-10 shadow-lg transition-all duration-300 clip-corner"
-        style={{
-          backgroundColor: colors.surface,
-          border: `2px solid ${colors.border}`,
-          boxShadow: `0 0 40px -18px ${colors.glow}`
-        }}
-      >
+      <div className="relative z-[31]" style={{ filter: 'var(--card-drop-shadow)' }}>
+        <div
+          className="p-8 md:p-10 clip-corner"
+          style={{
+            backgroundColor: colors.surface,
+            border: `2px solid ${colors.border}`,
+            boxShadow: `inset 0 1px 0 0 ${colors.glow}`,
+          }}
+        >
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Name Field */}
@@ -376,6 +377,7 @@ const ContactMe: React.FC<ContactMeProps> = ({
             )}
           </div>
         </form>
+        </div>
       </div>
 
       {/* Alternative Contact Methods */}

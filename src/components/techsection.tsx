@@ -3,7 +3,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { IconType } from 'react-icons';
-import { useTheme } from '../app/ThemeContext';
 import SectionHeading from './SectionHeading';
 import { ThemeColors } from '../types/theme';
 // Frontend icons
@@ -70,7 +69,6 @@ const TechStackSection: React.FC<TechStackSectionProps> = ({
   showFeatures = true,
   className = "",
 }) => {
-  const { tokens } = useTheme();
   const reduceMotion = useReducedMotion();
 
   return (
@@ -138,12 +136,12 @@ const TechStackSection: React.FC<TechStackSectionProps> = ({
 
             {/* Label */}
             <div
-              className="mt-2 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold backdrop-blur-sm"
+              className="mt-2 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold"
               style={{
-                backgroundColor: `${colors.card}E6`,
+                backgroundColor: colors.card,
                 border: `1px solid ${colors.border}`,
                 color: colors.foreground,
-                boxShadow: `0 0 18px -8px ${colors.glow}`,
+                boxShadow: `var(--card-shadow-soft), 0 0 18px -8px ${colors.glow}`,
               }}
             >
               {tech.name}
@@ -158,7 +156,7 @@ const TechStackSection: React.FC<TechStackSectionProps> = ({
           {featureCards.map((feature, index) => (
             <motion.article
               key={feature.title}
-              className="holo-panel relative p-6 rounded-xl text-center"
+              className="floating-card holo-panel relative p-6 rounded-xl text-center transition-[box-shadow,translate] duration-300 hover:-translate-y-1"
               initial={reduceMotion ? false : { opacity: 0, y: 24 }}
               whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
@@ -169,7 +167,6 @@ const TechStackSection: React.FC<TechStackSectionProps> = ({
               }}
               style={{
                 backgroundColor: colors.card,
-                boxShadow: tokens.shadow.md,
               }}
             >
               <div

@@ -67,6 +67,30 @@
   --orb-cyan: rgba(8, 145, 178, 0.38);
   --orb-magenta: rgba(192, 17, 124, 0.30);
   --orb-violet: rgba(124, 58, 237, 0.28);
+  /* Layered elevation shadows for opaque card surfaces: a tight contact
+     shadow, a soft mid shadow and a wide ambient shadow plus inner bevels
+     make cards read as solid tiles resting above the page. */
+  --card-shadow:
+    0 2px 4px rgba(10, 24, 38, 0.10),
+    0 12px 24px -8px rgba(10, 24, 38, 0.16),
+    0 28px 48px -20px rgba(10, 24, 38, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90),
+    inset 0 -1px 0 rgba(10, 24, 38, 0.05);
+  --card-shadow-hover:
+    0 4px 8px rgba(10, 24, 38, 0.10),
+    0 18px 34px -10px rgba(10, 24, 38, 0.20),
+    0 40px 64px -22px rgba(10, 24, 38, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(10, 24, 38, 0.06);
+  --card-shadow-soft:
+    0 1px 2px rgba(10, 24, 38, 0.08),
+    0 6px 14px -4px rgba(10, 24, 38, 0.14),
+    0 16px 28px -12px rgba(10, 24, 38, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --card-drop-shadow:
+    drop-shadow(0 2px 3px rgba(10, 24, 38, 0.10))
+    drop-shadow(0 14px 18px rgba(10, 24, 38, 0.16))
+    drop-shadow(0 28px 30px rgba(10, 24, 38, 0.20));
 }
 
 [data-theme="dark"] {
@@ -108,6 +132,29 @@
   --orb-cyan: rgba(0, 229, 255, 0.55);
   --orb-magenta: rgba(255, 46, 154, 0.45);
   --orb-violet: rgba(177, 76, 255, 0.35);
+  /* On dark surfaces the shadows need to be deeper and the top bevel is a
+     faint cool rim so cards still separate from the black background. */
+  --card-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.55),
+    0 12px 24px -8px rgba(0, 0, 0, 0.65),
+    0 30px 52px -18px rgba(0, 0, 0, 0.80),
+    inset 0 1px 0 rgba(230, 247, 255, 0.10),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.60);
+  --card-shadow-hover:
+    0 4px 8px rgba(0, 0, 0, 0.60),
+    0 20px 36px -10px rgba(0, 0, 0, 0.70),
+    0 44px 72px -22px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(230, 247, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+  --card-shadow-soft:
+    0 1px 2px rgba(0, 0, 0, 0.50),
+    0 6px 14px -4px rgba(0, 0, 0, 0.60),
+    0 16px 28px -12px rgba(0, 0, 0, 0.70),
+    inset 0 1px 0 rgba(230, 247, 255, 0.08);
+  --card-drop-shadow:
+    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 14px 20px rgba(0, 0, 0, 0.60))
+    drop-shadow(0 32px 40px rgba(0, 0, 0, 0.65));
 }
 
 /* ---------------------------------------------------------------------------
@@ -212,6 +259,20 @@ p {
 
 .clip-corner-sm {
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+/* Opaque cards with a layered floating shadow; hovering raises the shadow
+   to reinforce the 3D, physical-tile feel. The z-index lifts cards above the
+   fixed cyber backdrop/vignette (z-index 30) so the translucent orbs and
+   scanlines can never bleed through the solid card surface. */
+.floating-card {
+  z-index: 31;
+  box-shadow: var(--card-shadow);
+}
+
+.floating-card:hover,
+.floating-card:focus-within {
+  box-shadow: var(--card-shadow-hover);
 }
 
 /* ---------------------------------------------------------------------------
@@ -441,6 +502,10 @@ p {
    carries a constantly spinning, floating hologram of the tech logo.
 --------------------------------------------------------------------------- */
 .holo-projector {
+  position: relative;
+  /* Sits above the fixed cyber backdrop so the opaque tech label pills stay
+     solid and are not tinted by the translucent orbs/scanlines. */
+  z-index: 31;
   isolation: isolate;
 }
 

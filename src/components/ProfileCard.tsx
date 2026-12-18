@@ -38,7 +38,7 @@ const ProfileCard = ({ className = "" }: ProfileCardProps) => {
 
   return (
     <div 
-      className={`relative w-80 h-100 rounded-2xl shadow-xl overflow-hidden transition-all duration-300 hover:shadow-2xl ${className}`}
+      className={`floating-card relative w-80 h-100 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 ${className}`}
       style={{
         backgroundColor: colors.card,
         borderColor: colors.border,
@@ -64,12 +64,6 @@ const ProfileCard = ({ className = "" }: ProfileCardProps) => {
           className="object-cover"
           style={{ objectPosition: 'center 65%' }}
           priority
-        />
-        <div 
-          className="absolute inset-0"
-          style={{
-            background: `linear-gradient(135deg, ${colors.primary}20, ${colors.accent}20)`
-          }}
         />
       </div>
 

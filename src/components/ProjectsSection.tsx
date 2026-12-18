@@ -119,7 +119,7 @@ export default function ProjectsGrid({
               {group.projects.map((project) => (
             <div
               key={project.id}
-              className="w-full md:w-1/2 xl:w-1/3 max-w-sm h-96 md:h-80 cursor-pointer"
+              className="relative z-[31] w-full md:w-1/2 xl:w-1/3 max-w-sm h-96 md:h-80 cursor-pointer transition-[translate] duration-300 hover:-translate-y-2"
               onClick={() => handleProjectClick(project)}
               style={{ perspective: '1000px' }}
             >
@@ -134,7 +134,7 @@ export default function ProjectsGrid({
               >
                 {/* Front Side */}
                 <div
-                  className="absolute w-full h-full rounded-lg shadow-md overflow-hidden backface-hidden hover:shadow-xl transition-shadow duration-300"
+                  className="floating-card absolute w-full h-full rounded-lg overflow-hidden backface-hidden transition-shadow duration-300"
                   style={{ 
                     backgroundColor: colors?.background || '#FFFFFF',
                     backfaceVisibility: 'hidden'
@@ -218,7 +218,7 @@ export default function ProjectsGrid({
 
                 {/* Back Side */}
                 <div
-                  className="absolute w-full h-full rounded-lg shadow-md overflow-hidden p-6 hover:shadow-xl transition-shadow duration-300"
+                  className="floating-card absolute w-full h-full rounded-lg overflow-hidden p-6 transition-shadow duration-300"
                   style={{ 
                     backgroundColor: colors?.background || '#FFFFFF',
                     backfaceVisibility: 'hidden',
